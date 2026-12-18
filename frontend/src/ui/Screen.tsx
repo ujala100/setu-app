@@ -12,6 +12,7 @@ type Props = {
   /** true = go back; string = route to open when there is no history (e.g. after a page refresh). */
   back?: boolean | string;
   onBack?: () => void;
+  fill?: boolean;
   /** 'large' = back arrow then big title (App settings screens); 'center' = title centred in the bar. */
   variant?: 'large' | 'center' | 'none';
   headerRight?: React.ReactNode;
@@ -43,8 +44,7 @@ export function useGoBack(fallback?: string) {
     else nav.navigate(fallback || 'Main');
   };
 }
-
-export function Screen({ title, subtitle, back, onBack, variant = 'large', headerRight, children, footer, aside, asideOnMobile, asideWidth, sidebar, scroll = true, padded = true, maxWidth, bg = colors.bg, tab, refreshing, onRefresh, breadcrumb, centerContent }: Props) {
+export function Screen({ title, subtitle, back, onBack, variant = 'large', headerRight, children, footer, aside, asideOnMobile, asideWidth, sidebar, scroll = true, padded = true, maxWidth, bg = colors.bg, tab, refreshing, onRefresh, breadcrumb, centerContent, fill = false }: Props) {
   const { wide, gutter } = useLayout();
   const goBack = useGoBack(typeof back === 'string' ? back : undefined);
   const handleBack = onBack || goBack;
@@ -52,7 +52,10 @@ export function Screen({ title, subtitle, back, onBack, variant = 'large', heade
 
   if (wide) {
     const main = (
-      <View style={{ flex: 1, minWidth: 0, maxWidth: maxWidth || (aside ? 900 : sidebar ? 760 : 1000) }}>
+      <View style={[
+  { flex: 1, minWidth: 0, maxWidth: maxWidth || (aside ? 900 : sidebar ? 760 : 1000) },
+  fill && { minHeight: 0 },
+]}>
         {breadcrumb ? <Text style={styles.crumbs}>{breadcrumb.join('  ›  ')}</Text> : null}
         {title && variant !== 'none' ? (
           <View style={styles.wideHead}>
@@ -73,7 +76,11 @@ export function Screen({ title, subtitle, back, onBack, variant = 'large', heade
       </View>
     );
     const body = (
-      <View style={[styles.wideRow, centerContent && { justifyContent: 'center' }]}>
+      <View style={[
+  styles.wideRow,
+  centerContent && { justifyContent: 'center' },
+  fill && { flex: 1, minHeight: 0, alignItems: 'stretch' },
+]}>
         {sidebar ? <View style={styles.sidebar}>{sidebar}</View> : null}
         {main}
         {aside ? <View style={[styles.aside, asideWidth ? { width: asideWidth } : null]}>{aside}</View> : null}
@@ -118,7 +125,16 @@ export function Screen({ title, subtitle, back, onBack, variant = 'large', heade
           <View style={{ minWidth: 44, alignItems: 'flex-end', flexDirection: 'row', justifyContent: 'flex-end' }}>{headerRight}</View>
         </View>
       ) : null}
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+      <KeyboardAvoidingView
+  style={{ flex: 1 }}
+  behavior={
+    Platform.OS === 'ios'
+      ? 'padding'
+      : Platform.OS === 'android'
+        ? 'height'
+        : undefined
+  }
+>
         {scroll ? (
           <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: padded ? gutter : 0, paddingTop: showBar ? (variant === 'large' ? 0 : 4) : padded ? gutter : 0, paddingBottom: tab ? 120 : 32, flexGrow: 1 }} refreshControl={refresh} keyboardShouldPersistTaps="handled">
             {content}
