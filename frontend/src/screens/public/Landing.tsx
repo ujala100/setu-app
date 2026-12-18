@@ -89,7 +89,7 @@ function Welcome({ navigation }: any) {
         scrollEventThrottle={16}
         onMomentumScrollEnd={(event) => setPage(Math.round(event.nativeEvent.contentOffset.x / width))}
       >
-        <Animated.View style={[{ width, flex: 1 }, pageMotion(0)]}>
+        <Animated.View style={[{ width, flexGrow: 0, flexShrink: 0, flexBasis: width as any }, pageMotion(0)]}>
           <ScrollView style={{ flex: 1 }} contentContainerStyle={styles.mobileScroll}>
             <View style={styles.mobileContent}>
               <WelcomeBrand />
@@ -131,7 +131,7 @@ function Welcome({ navigation }: any) {
           </ScrollView>
         </Animated.View>
 
-        <Animated.View style={[{ width, flex: 1 }, pageMotion(1)]}>
+        <Animated.View style={[{ width, flexGrow: 0, flexShrink: 0, flexBasis: width as any }, pageMotion(1)]}>
           <ScrollView style={{ flex: 1 }} contentContainerStyle={styles.mobileScroll}>
             <View style={styles.mobileContent}>
               <WelcomeBrand />
@@ -210,11 +210,11 @@ function Welcome({ navigation }: any) {
           </ScrollView>
         </Animated.View>
 
-        <Animated.View style={[{ width, flex: 1 }, pageMotion(2)]}>
+        <Animated.View style={[{ width, flexGrow: 0, flexShrink: 0, flexBasis: width as any }, pageMotion(2)]}>
           <RotaryNatureScreen width={width} onContinue={() => goToPage(3)} onSkip={signup} />
         </Animated.View>
 
-        <Animated.View style={[{ width, flex: 1 }, pageMotion(3)]}>
+        <Animated.View style={[{ width, flexGrow: 0, flexShrink: 0, flexBasis: width as any }, pageMotion(3)]}>
           <TwoKeyVaultScreen width={width} height={height} onContinue={signup} onSkip={signup} />
         </Animated.View>
       </ScrollView>

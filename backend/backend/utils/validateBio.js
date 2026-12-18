@@ -1,0 +1,29 @@
+// Returns an error message, or null if the bio looks genuine.
+function validateBio(raw) {
+  const t = String(raw || '').trim();
+  if (!t) return null; // empty bios are allowed
+  if (t.length < 20) return 'Please write at least 20 characters about yourself.';
+  if (t.length > 300) return 'Please keep your bio under 300 characters.';
+
+  const words = t.split(/\s+/);
+  if (words.length < 4) return 'Please write at least a few words.';
+
+  const noSpaces = t.replace(/\s/g, '');
+  const letters = t.replace(/[^\p{L}]/gu, '').length;
+  if (letters / noSpaces.length < 0.7) return 'Your bio should be mostly words, not numbers or symbols.';
+
+  if (/(.)\1{4,}/.test(t)) return 'Please remove repeated characters.';
+
+  const mashed = words.filter((w) => {
+    const x = w.replace(/[^a-z]/gi, '');
+    if (x.length < 7) return false;
+    const vowels = (x.match(/[aeiou]/gi) || []).length;
+    return /[^aeiou]{6,}/i.test(x) || vowels / x.length < 0.2;
+  });
+  if (mashed.length >= 2 || (words.length < 6 && mashed.length >= 1)) {
+    return 'This doesn’t look like a real bio. Please write a few genuine sentences.';
+  }
+  return null;
+}
+
+module.exports = { validateBio };

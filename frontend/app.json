@@ -11,6 +11,7 @@
     },
     "android": {
       "package": "com.sambandhsetu.app",
+      "softwareKeyboardLayoutMode": "resize",
       "adaptiveIcon": {
         "backgroundColor": "#E8F0FF",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -31,6 +32,11 @@
     "plugins": [
       "expo-font"
     ],
-    "scheme": "sambandhsetu"
+    "scheme": "sambandhsetu",
+    "extra": {
+      "eas": {
+        "projectId": "9e986beb-b1d4-45ac-b5b7-66a97d15e6ff"
+      }
+    }
   }
 }

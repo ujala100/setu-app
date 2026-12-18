@@ -118,7 +118,7 @@ export function Screen({ title, subtitle, back, onBack, variant = 'large', heade
           <View style={{ minWidth: 44, alignItems: 'flex-end', flexDirection: 'row', justifyContent: 'flex-end' }}>{headerRight}</View>
         </View>
       ) : null}
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
         {scroll ? (
           <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: padded ? gutter : 0, paddingTop: showBar ? (variant === 'large' ? 0 : 4) : padded ? gutter : 0, paddingBottom: tab ? 120 : 32, flexGrow: 1 }} refreshControl={refresh} keyboardShouldPersistTaps="handled">
             {content}

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { validateBio } from '../../utils/validate';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { MeApi, assetUrl, errorMessage } from '../../api';
@@ -73,7 +74,7 @@ export function Onboarding({ navigation, route }: any) {
       if (!f.location) e.location = 'Select your city';
       if (!f.education) e.education = 'Select your education';
       if (!f.profession) e.profession = 'Select your occupation';
-      if (f.bio.trim().length < 20) e.bio = 'Write at least 20 characters about yourself';
+      { const bioProblem = validateBio(f.bio); if (bioProblem || !f.bio.trim()) e.bio = bioProblem || 'Tell us a little about yourself'; }
     }
     if (step === 2 && !f.intent) e.intent = 'Choose one option';
     if (step === 3 && f.values.length < 2) e.values = 'Choose at least two values';
