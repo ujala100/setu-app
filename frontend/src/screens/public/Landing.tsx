@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, Image, PanResponder, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Animated, Image, PanResponder, Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { ScrollViewInstance } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+// import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import Svg, { Circle, Defs, Line, Path, RadialGradient, Stop } from 'react-native-svg';
 import { colors, fonts, radius, shadow, space } from '../../theme';
@@ -32,12 +33,49 @@ export default function Landing({ navigation, route }: any) {
   return wide ? <WebLanding navigation={navigation} section={route?.params?.section} /> : <Welcome navigation={navigation} />;
 }
 
+// STEP 1: at the top of frontend/src/screens/public/Landing.tsx, change these two imports:
+//
+// import { Animated, Image, PanResponder, Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+// import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+//
+// STEP 2: replace the whole `function Welcome(...) { ... }` block with the function below.
+// It starts at "function Welcome" and ends right before "function WelcomeBrand".
+
+// Needs these two imports at the top of frontend/src/screens/public/Landing.tsx
+// (skip if you already added them last time):
+//
+// import { Animated, Image, PanResponder, Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+// import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+//
+// Replace the whole `function Welcome(...) { ... }` block with the function below.
+// It starts at "function Welcome" and ends right before "function WelcomeBrand".
+
+// Needs these two imports at the top of frontend/src/screens/public/Landing.tsx
+// (keep them if you already added them):
+//
+// import { Animated, Image, PanResponder, Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+// import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+//
+// Replace the whole `function Welcome(...) { ... }` block with the function below.
+// It starts at "function Welcome" and ends right before "function WelcomeBrand".
+//
+// ROOT CAUSE FIXED HERE: the old page style used `flexBasis: width`. React Native Web wraps each
+// page of a paging ScrollView in a column flex View, where flex-basis means HEIGHT, so every page
+// was only about as tall as the screen is wide. pageStyle below has no flexBasis/flexGrow/flexShrink.
+
 function Welcome({ navigation }: any) {
   const { width, height } = useLayout();
   const collageWidth = Math.min(350, width - 40);
   const collageHeight = Math.min(320, Math.max(220, collageWidth * 0.91));
   const titleFontSize = Math.min(36, Math.max(28, width * 0.0624));
   const [page, setPage] = useState(0);
+
+  const { height: winH } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
+  const fullH = Math.max(winH - insets.top - insets.bottom, 520);
+  // Width and height only. No flexBasis here.
+  const pageStyle = { width, height: fullH };
+
   const [showPromptPreview, setShowPromptPreview] = useState(false);
   const pager = useRef<ScrollViewInstance | null>(null);
   const scrollX = useRef(new Animated.Value(0)).current;
@@ -84,12 +122,13 @@ function Welcome({ navigation }: any) {
         horizontal
         pagingEnabled
         showsHorizontalScrollIndicator={false}
-        style={{ flex: 1 }}
+        style={{ flexGrow: 0, height: fullH }}
+        contentContainerStyle={{ height: fullH }}
         onScroll={Animated.event([{ nativeEvent: { contentOffset: { x: scrollX } } }], { useNativeDriver: NATIVE_DRIVER })}
         scrollEventThrottle={16}
         onMomentumScrollEnd={(event) => setPage(Math.round(event.nativeEvent.contentOffset.x / width))}
       >
-        <Animated.View style={[{ width, flexGrow: 0, flexShrink: 0, flexBasis: width as any }, pageMotion(0)]}>
+        <Animated.View style={[pageStyle, pageMotion(0)]}>
           <ScrollView style={{ flex: 1 }} contentContainerStyle={styles.mobileScroll}>
             <View style={styles.mobileContent}>
               <WelcomeBrand />
@@ -131,7 +170,7 @@ function Welcome({ navigation }: any) {
           </ScrollView>
         </Animated.View>
 
-        <Animated.View style={[{ width, flexGrow: 0, flexShrink: 0, flexBasis: width as any }, pageMotion(1)]}>
+        <Animated.View style={[pageStyle, pageMotion(1)]}>
           <ScrollView style={{ flex: 1 }} contentContainerStyle={styles.mobileScroll}>
             <View style={styles.mobileContent}>
               <WelcomeBrand />
@@ -210,18 +249,17 @@ function Welcome({ navigation }: any) {
           </ScrollView>
         </Animated.View>
 
-        <Animated.View style={[{ width, flexGrow: 0, flexShrink: 0, flexBasis: width as any }, pageMotion(2)]}>
+        <Animated.View style={[pageStyle, pageMotion(2)]}>
           <RotaryNatureScreen width={width} onContinue={() => goToPage(3)} onSkip={signup} />
         </Animated.View>
 
-        <Animated.View style={[{ width, flexGrow: 0, flexShrink: 0, flexBasis: width as any }, pageMotion(3)]}>
-          <TwoKeyVaultScreen width={width} height={height} onContinue={signup} onSkip={signup} />
+        <Animated.View style={[pageStyle, pageMotion(3)]}>
+          <TwoKeyVaultScreen width={width} height={fullH} onContinue={signup} onSkip={signup} />
         </Animated.View>
       </Animated.ScrollView>
     </SafeAreaView>
   );
 }
-
 function WelcomeBrand() {
   return (
     <View style={styles.mobileHeader}>
