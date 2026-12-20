@@ -1,5 +1,4 @@
-﻿
-# Sambandh Setu - Intent Router
+﻿# Sambandh Setu - Intent Router
 
 SUPPORTED_INTENTS = {
     "conversation_ideas",
@@ -56,9 +55,6 @@ def route_intent(user_message, quick_action=None):
         "family",
         "future plans",
         "career",
-        "suggest",
-        "question",
-        "give me",
         "hum kya baat karein",
         "em matladali",
     ]
