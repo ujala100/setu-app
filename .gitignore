@@ -18,3 +18,10 @@ __pycache__/
 venv/
 notes_important/
 .vercel
+
+# Local databases
+.mongo_data/
+*.db
+*.db-shm
+*.db-wal
+.expo/
