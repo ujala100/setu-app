@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import * as Clipboard from 'expo-clipboard';
 import { Connections, Guide, GuideReply, errorMessage } from '../../api';
@@ -91,12 +91,23 @@ export default function GuideChat({ route, navigation }: any) {
   );
 
   return (
-    <Screen title="Chat with Setu Guide" subtitle={partner ? `Guidance for your journey with ${partner}` : 'Get personalised guidance, conversation ideas and helpful insights.'} variant="center" back="Main" scroll={false} padded={false} aside={wide ? aside : undefined} maxWidth={860}
+    <Screen title="Chat with Setu Guide" subtitle={partner ? `Guidance for your journey with ${partner}` : 'Get personalised guidance, conversation ideas and helpful insights.'} variant="center" back="Main" fill scroll={false} padded={false} aside={wide ? aside : undefined} maxWidth={860}
       headerRight={<Pressable onPress={() => navigation.navigate('GuideHistory')} accessibilityRole="button" accessibilityLabel="Conversation history" style={{ padding: 10 }}><Ionicons name="time-outline" size={22} color={colors.text} /></Pressable>}>
-      <View style={[{ flex: 1 }, wide && styles.wideCard]}>
+      <View
+  style={[
+    { flex: 1, minHeight: 0, width: '100%' },
+    wide && styles.wideCard,
+  ]}
+>
         {wide ? <View style={styles.wideHead}><Text style={styles.title}>Chat with Setu Guide</Text><View style={styles.onlinePill}><View style={styles.dot} /><Text style={styles.onlineText}>Online</Text></View></View> : null}
         {disabled ? <InfoNote tone="amber" icon="power" title="Setu Guide is turned off" text="Turn it on in Settings > Setu Guide to chat." style={{ margin: 16 }} /> : null}
-        <ScrollView ref={scroller} style={{ flex: 1 }} contentContainerStyle={{ padding: 16, gap: 14 }}>
+        <ScrollView
+  ref={scroller}
+  style={{ flex: 1, minHeight: 0 }}
+  contentContainerStyle={{ padding: 16, gap: 14, flexGrow: 1 }}
+  keyboardShouldPersistTaps="handled"
+  showsVerticalScrollIndicator={false}
+>
           {messages.map((m) => m.role === 'user' ? (
             <View key={m.id} style={styles.userBubble}><Text style={styles.userText}>{m.text}</Text><Text style={styles.userTime}>{formatTime(m.at)}</Text></View>
           ) : (
@@ -138,7 +149,16 @@ export default function GuideChat({ route, navigation }: any) {
 }
 
 const styles = StyleSheet.create({
-  wideCard: { backgroundColor: '#fff', borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border, overflow: 'hidden', minHeight: 640 },
+  wideCard: {
+  flex: 1,
+  minHeight: 0,
+  width: '100%',
+  backgroundColor: '#fff',
+  borderRadius: radius.lg,
+  borderWidth: 1,
+  borderColor: colors.border,
+  overflow: 'hidden',
+},
   wideHead: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 16, borderBottomWidth: 1, borderBottomColor: colors.border },
   title: { fontFamily: fonts.bold, fontSize: 19, color: colors.text },
   onlinePill: { flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: colors.successSoft, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2 },
@@ -159,7 +179,18 @@ const styles = StyleSheet.create({
   qRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, paddingVertical: 6 },
   bullet: { fontFamily: fonts.bold, fontSize: 14, color: colors.primary, lineHeight: 21 },
   link: { fontFamily: fonts.semibold, fontSize: 13, color: colors.primary },
-  composer: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12, paddingBottom: Platform.OS === 'ios' ? 24 : 12, borderTopWidth: 1, borderTopColor: colors.border, backgroundColor: '#fff' },
+  composer: {
+  flexDirection: 'row',
+  alignItems: 'center',
+  gap: 10,
+  paddingHorizontal: 12,
+  paddingTop: 10,
+  paddingBottom: Platform.OS === 'ios' ? 12 : 10,
+  borderTopWidth: 1,
+  borderTopColor: colors.border,
+  backgroundColor: '#fff',
+  flexShrink: 0,
+},
   plus: { width: 40, height: 40, borderRadius: 20, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' },
   inputWrap: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: colors.bgTint, borderRadius: 24, paddingHorizontal: 14, minHeight: 44 },
   input: { flex: 1, fontFamily: fonts.regular, fontSize: 14.5, color: colors.text, paddingVertical: 10 },

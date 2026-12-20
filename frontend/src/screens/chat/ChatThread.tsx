@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Keyboard, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect } from '@react-navigation/native';
@@ -27,6 +27,10 @@ export function ChatThread({ route, navigation }: any) {
   const [error, setError] = useState<string | null>(null);
   const [text, setText] = useState('');
   const [sending, setSending] = useState(false);
+  const [kb, setKb] = useState(0);
+  const { height: winH } = useWindowDimensions();
+const [cardTop, setCardTop] = useState(0);
+const cardRef = useRef<any>(null);
   const scroller = useRef<any>(null);
   const block = useBlock(() => navigation.navigate('Main', { screen: 'Chats' }));
 
@@ -51,6 +55,19 @@ export function ChatThread({ route, navigation }: any) {
   useLiveRefresh((s) => s.messages.latest, fetchLatest);
   useEffect(() => { setTimeout(() => scroller.current?.scrollToEnd({ animated: false }), 60); }, [messages.length]);
 
+  // Keep the latest message visible when the keyboard opens.
+  useEffect(() => {
+  if (Platform.OS === 'web') return;
+  const showEv = Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow';
+  const hideEv = Platform.OS === 'ios' ? 'keyboardWillHide' : 'keyboardDidHide';
+  const show = Keyboard.addListener(showEv, (e) => {
+    setKb(e.endCoordinates.height);
+    setTimeout(() => scroller.current?.scrollToEnd({ animated: true }), 50);
+  });
+  const hide = Keyboard.addListener(hideEv, () => setKb(0));
+  return () => { show.remove(); hide.remove(); };
+}, []);
+
   const loadOlder = async () => {
     if (!messages.length) return;
     const r = await Api.messages(chatId, messages[0].at);
@@ -67,7 +84,11 @@ export function ChatThread({ route, navigation }: any) {
     setSending(true);
     try {
       const saved = await Api.send(chatId, body);
-      setMessages((m) => m.map((x) => (x.id === tmp.id ? saved : x)));
+      setMessages((m) =>
+  m.some((x) => x.id === saved.id)
+    ? m.filter((x) => x.id !== tmp.id)
+    : m.map((x) => (x.id === tmp.id ? saved : x))
+);
     } catch (e) {
       setMessages((m) => m.filter((x) => x.id !== tmp.id));
       setText(body);
@@ -89,14 +110,17 @@ export function ChatThread({ route, navigation }: any) {
 
   // Group by day.
   const groups: { day: string; items: Message[] }[] = [];
-  for (const m of messages) {
+  const seen = new Set<string>();
+for (const m of messages) {
+  if (seen.has(m.id)) continue;
+  seen.add(m.id);
     const d = dayLabel(m.at);
     if (!groups.length || groups[groups.length - 1].day !== d) groups.push({ day: d, items: [] });
     groups[groups.length - 1].items.push(m);
   }
 
   const body = (
-    <View style={{ flex: 1, backgroundColor: wide ? '#fff' : colors.bg }}>
+    <View style={{ flex: 1, minHeight: 0, backgroundColor: wide ? '#fff' : colors.bg }}>
       <View style={styles.head}>
         {!wide ? <IconButton icon="arrow-back" label="Back" onPress={goBack} /> : null}
         <Pressable onPress={() => navigation.navigate('ChatProfile', { chatId })} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, flex: 1 }} accessibilityRole="button" accessibilityLabel="Open chat profile">
@@ -115,7 +139,7 @@ export function ChatThread({ route, navigation }: any) {
           <Button title="View Journey" variant="outline" size="sm" arrow full={false} onPress={() => navigation.navigate('Journey', { connectionId: info.connectionId })} />
         </View>
       ) : null}
-      <ScrollView ref={scroller} style={{ flex: 1 }} contentContainerStyle={{ padding: 16, gap: 8 }}>
+      <ScrollView ref={scroller} style={{ flex: 1, minHeight: 0 }} contentContainerStyle={{ padding: 16, gap: 8 }} keyboardShouldPersistTaps="handled">
         {hasMore ? <Pressable onPress={loadOlder} style={{ alignSelf: 'center', padding: 8 }} accessibilityRole="button"><Text style={styles.link}>Load earlier messages</Text></Pressable> : null}
         {error && !messages.length ? <ErrorState message={error} onRetry={fetchLatest} /> : null}
         {!messages.length && !error ? <Text style={[styles.connS, { textAlign: 'center', marginTop: 24 }]}>Say hello to {p?.name || 'your connection'}. Take your time; there is no rush.</Text> : null}
@@ -148,14 +172,36 @@ export function ChatThread({ route, navigation }: any) {
     </View>
   );
 
-  if (wide) {
-    return (
-      <Screen title="Chat" variant="none" scroll={false} maxWidth={900} aside={info ? <ChatSide info={info} navigation={navigation} /> : undefined}>
-        <View style={styles.wideCard}>{body}</View>
-      </Screen>
-    );
-  }
-  return <SafeAreaView style={{ flex: 1, backgroundColor: '#fff' }} edges={['top', 'left', 'right', 'bottom']}>{body}</SafeAreaView>;
+if (wide) {
+  const webHeight = Math.max(360, winH - (cardTop || 200) - 16);
+  return (
+    <Screen title="Chat" variant="none" scroll={false} maxWidth={900} aside={info ? <ChatSide info={info} navigation={navigation} /> : undefined}>
+      <View
+        ref={cardRef}
+        onLayout={() => {
+          if (Platform.OS === 'web') {
+            const top = cardRef.current?.getBoundingClientRect?.().top;
+            if (typeof top === 'number' && Math.abs(top - cardTop) > 1) setCardTop(top);
+          }
+        }}
+        style={[
+          styles.wideCard,
+          Platform.OS === 'web' && ({ flexGrow: 0, flexShrink: 0, flexBasis: 'auto', height: webHeight, maxHeight: webHeight } as any),
+        ]}
+      >
+        {body}
+      </View>
+    </Screen>
+  );
+}
+ return (
+  <SafeAreaView
+    style={{ flex: 1, backgroundColor: '#fff' }}
+    edges={kb ? ['top', 'left', 'right'] : ['top', 'left', 'right', 'bottom']}
+  >
+    <View style={{ flex: 1, paddingBottom: kb }}>{body}</View>
+  </SafeAreaView>
+);
 }
 
 function ChatSide({ info, navigation }: { info: any; navigation: any }) {
@@ -220,7 +266,7 @@ export function ChatProfile({ route, navigation }: any) {
 }
 
 const styles = StyleSheet.create({
-  wideCard: { flex: 1, minHeight: 640, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border, overflow: 'hidden', backgroundColor: '#fff' },
+  wideCard: { minHeight: 360, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border, overflow: 'hidden', backgroundColor: '#fff' },
   head: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 8, paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: colors.border, backgroundColor: '#fff' },
   name: { fontFamily: fonts.semibold, fontSize: 16, color: colors.text },
   status: { fontFamily: fonts.regular, fontSize: 12, color: colors.success },

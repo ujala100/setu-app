@@ -12,6 +12,7 @@ const { meView } = require("../services/views");
 const { session } = require("./authController");
 const ApiError = require("../utils/ApiError");
 const H = require("../utils/helpers");
+const { validateBio } = require("../utils/validateBio");
 
 const GENDERS = ["Woman", "Man", "Non-binary", "Prefer to self-describe", "Prefer not to say"];
 const MARITAL = ["Never Married", "Divorced", "Widowed", "Awaiting Divorce", "Annulled"];
@@ -69,7 +70,11 @@ const updateProfile = async (req, res) => {
     optStr("education", 100);
     optStr("profession", 100);
     optStr("location", 80);
-    if (b.bio !== undefined) f.bio = H.str(b.bio, "bio", { max: 300, optional: true }) || "";
+    if (b.bio !== undefined) {
+    f.bio = H.str(b.bio, "bio", { max: 300, optional: true }) || "";
+    const bioProblem = validateBio(f.bio);
+    if (bioProblem) throw ApiError.badRequest(bioProblem, [{ field: "bio" }]);
+}
     if (b.intent !== undefined) f.intent = H.oneOf(b.intent, "intent", INTENTS);
     if (b.languages !== undefined) f.languages = H.strArray(b.languages, "languages", { maxItems: 15 });
     if (b.interests !== undefined) f.interests = H.strArray(b.interests, "interests", { maxItems: 30 });

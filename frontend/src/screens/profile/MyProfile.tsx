@@ -41,7 +41,7 @@ export function MyProfile({ navigation }: any) {
     ['briefcase-outline', p.profession || '—', 'Profession', 'amber'],
   ] as const;
   const verified = user.verification.identity?.status === 'verified';
-  const completeness = Math.max(0, Math.min(100, user.completeness.percent));
+const completeness = Math.max(0, Math.min(100, Number(user.completeness?.percent) || 0));
   const ringCircumference = 2 * Math.PI * 26;
   const rail = (
     <>

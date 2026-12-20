@@ -186,7 +186,7 @@ function CurrentConnection({ data, navigation }: { data: HomeData; navigation: a
   const { wide } = useLayout();
   const c = data.current!;
   return (
-    <HomeCard onPress={() => navigation.navigate('PersonProfile', { userId: c.person.id })} accessibilityLabel={`${nameAge(c.person)}. Open profile`}>
+    <HomeCard>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
         <Avatar uri={c.person.photoUrl} name={c.person.name} size={wide ? 112 : 92} rounded online={c.person.online} tone="pink" />
         <View style={{ flex: 1 }}>

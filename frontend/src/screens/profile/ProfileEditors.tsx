@@ -10,6 +10,7 @@ import { BUILDER, EDUCATION, INTENTS, LANGUAGES, LIFESTYLE, OCCUPATIONS, PREFERE
 import { pickImage } from '../../utils/image';
 import { useLayout } from '../../hooks/useLayout';
 import { ProfileSection } from '../../components/ProfileSection';
+import { validateBio } from '../../utils/validate';
 
 const INTEREST_OPTIONS = ['Travel', 'Reading', 'Music', 'Movies', 'Cooking', 'Photography', 'Art', 'Fitness', 'Nature', 'Cricket', 'Yoga', 'Dance', 'Gaming', 'Tech', 'Spirituality', 'Volunteering', 'Food', 'Writing'];
 
@@ -22,13 +23,16 @@ export function EditAbout({ navigation }: any) {
   const [f, setF] = useState({ bio: p.bio, education: p.education, profession: p.profession, languages: p.languages, interests: p.interests, values: p.values, intent: p.intent });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [bioError, setBioError] = useState<string | null>(null);
   const set = (k: string, v: any) => setF((s) => ({ ...s, [k]: v }));
   const photo = async () => {
     try { const d = await pickImage(); if (!d) return; await MeApi.uploadPhoto(d); await refresh(); toast.show('Photo updated'); } catch (e) { toast.show(errorMessage(e), 'error'); }
   };
   const removePhoto = async () => { await MeApi.removePhoto(); await refresh(); toast.show('Photo removed', 'info'); };
   const save = async () => {
-    setBusy(true); setError(null);
+    const bioProblem = f.bio.trim() ? validateBio(f.bio) : null;
+if (bioProblem) { setBioError(bioProblem); setError(bioProblem); return; }
+setBusy(true); setError(null);
     try {
       const r = await MeApi.updateProfile({ ...f, intent: f.intent || undefined });
       setUser(r.user); toast.show('Profile saved'); navigation.goBack();
@@ -53,7 +57,8 @@ export function EditAbout({ navigation }: any) {
         </View>
       </ProfileSection>
       <ProfileSection icon="chatbubble-ellipses-outline" title="Your introduction" subtitle="A few genuine details make it easier to start a conversation.">
-        <TextField label="About yourself" multiline value={f.bio} onChangeText={(v) => set('bio', v.slice(0, 300))} counter={300} placeholder="Share a few things about yourself" />
+      <TextField label="About yourself" multiline value={f.bio} onChangeText={(v) => { set('bio', v.slice(0, 300)); if (bioError) setBioError(null); }} counter={300} placeholder="Share a few things about yourself" />
+{bioError ? <InfoNote tone="red" icon="alert-circle" text={bioError} /> : null}
       </ProfileSection>
       <ProfileSection icon="school-outline" title="Education and work" subtitle="Add a little context about your background.">
         <View style={wide ? styles.fieldRow : undefined}>
