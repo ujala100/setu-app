@@ -1,101 +1,141 @@
-# Sambandh Setu
+ <div align="center">
+
+# 🌉 Sambandh Setu
 
 ### Find with purpose. Connect with trust.
 
-**Sambandh Setu** is a value-driven relationship platform designed for people seeking meaningful, intentional, and compatible connections.
+**A relationship platform built around shared values, meaningful connections, mutual consent and informed decisions.**
 
-Unlike conventional matchmaking platforms, Sambandh Setu focuses on building relationships through shared values, mutual consent, meaningful conversations, personal reflection, and family involvement when desired.
+[![Expo](https://img.shields.io/badge/Expo-React_Native-4630EB?logo=expo&logoColor=white)](https://expo.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-Frontend-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Node.js](https://img.shields.io/badge/Node.js-Backend-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
+[![Python](https://img.shields.io/badge/Python-AI_Service-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![Vercel](https://img.shields.io/badge/Deployment-Vercel-black?logo=vercel&logoColor=white)](https://vercel.com/)
 
-The platform introduces an eight-stage relationship journey that helps two individuals understand each other, reflect on compatibility, discuss important aspects of life, and make informed decisions at their own pace.
+**More than matching profiles. Building meaningful relationships.**
 
-**Our philosophy:** Technology can guide meaningful connections, but the decision must always remain human.
-
----
-
-## Table of Contents
-
-- [Overview](#overview)
-- [Core Philosophy](#core-philosophy)
-- [Key Features](#key-features)
-- [The Eight-Stage Setu Journey](#the-eight-stage-setu-journey)
-- [Recommendation System](#recommendation-system)
-- [Technology Stack](#technology-stack)
-- [System Architecture](#system-architecture)
-- [Repository Structure](#repository-structure)
-- [Getting Started](#getting-started)
-- [Environment Configuration](#environment-configuration)
-- [Running Tests](#running-tests)
-- [Deployment](#deployment)
-- [Team Administration Console](#team-administration-console)
-- [Privacy and Security](#privacy-and-security)
-- [Design System](#design-system)
-- [Project Principles](#project-principles)
-- [Future Scope](#future-scope)
+</div>
 
 ---
 
-## Overview
+## 📌 Table of Contents
 
-Finding a meaningful relationship involves more than matching profiles. It requires understanding values, expectations, lifestyle preferences, communication styles, and long-term intentions.
+- [About Sambandh Setu](#-about-sambandh-setu)
+- [What Makes Sambandh Setu Different](#-what-makes-sambandh-setu-different)
+- [Platform Features](#-platform-features)
+- [The Eight-Stage Setu Journey](#-the-eight-stage-setu-journey)
+- [Intelligent Recommendation Engine](#-intelligent-recommendation-engine)
+- [System Architecture](#-system-architecture)
+- [Technology Stack](#️-technology-stack)
+- [Project Structure](#-project-structure)
+- [Getting Started](#️-getting-started)
+- [Environment Configuration](#-environment-configuration)
+- [Testing](#-testing)
+- [Deployment](#️-deployment)
+- [Administration and Moderation](#️-administration-and-moderation)
+- [Privacy and Security](#-privacy-and-security)
+- [Design System](#-design-system)
+- [Project Principles](#-project-principles)
+- [Future Scope](#-future-scope)
+- [Contributing](#-contributing)
+- [License](#-license)
 
-Sambandh Setu addresses this by providing a structured environment where individuals can:
+---
+
+## ✨ About Sambandh Setu
+
+In a world where connections are often reduced to swipes, photographs and superficial preferences, Sambandh Setu takes a different approach.
+
+**Sambandh Setu** is a value-driven relationship platform designed for individuals seeking meaningful, intentional and compatible connections.
+
+It brings together intelligent discovery, shared values, private reflection, meaningful conversations, optional family participation and AI-assisted guidance into one structured relationship experience.
+
+Rather than rushing individuals towards a decision, the platform encourages them to understand each other, explore expectations, discuss differences and make informed choices.
+
+### What users can do
 
 - Discover people with shared values and compatible preferences.
 - Express interest and connect through mutual consent.
 - Build understanding through structured conversations.
-- Privately reflect on their expectations and compatibility.
+- Privately reflect on personal expectations and compatibility.
 - Discuss important relationship considerations.
 - Involve family members through optional, controlled access.
 - Receive AI-assisted guidance without surrendering personal decision-making.
 
-The platform is designed around transparency, privacy, emotional awareness, and user autonomy.
+> **AI can guide the journey. Only people can make the decision.**
 
-## Core Philosophy
+---
+
+## 💡 What Makes Sambandh Setu Different?
+
+| Conventional Approach | Sambandh Setu Approach |
+|---|---|
+| Profile-based discovery | Value-driven discovery |
+| One-sided interest | Mutual consent |
+| Superficial compatibility | Multi-factor recommendations |
+| Unstructured conversations | Eight-stage relationship journey |
+| Limited personal reflection | Private, structured reflection |
+| Uncontrolled information sharing | User-controlled family access |
+| Automated compatibility judgments | AI-assisted, human-led decisions |
+
+### Core Philosophy
 
 | Principle | Implementation |
 |---|---|
 | Mutual Consent | Connections become active only when both individuals agree. |
-| Shared Values | Recommendations consider values, interests, lifestyle, and relationship intentions. |
+| Shared Values | Recommendations consider values, interests, lifestyle and relationship intentions. |
 | Privacy First | Personal reflections remain private unless users explicitly choose to share them. |
 | Human Decision-Making | AI provides suggestions, never relationship decisions. |
-| Family Inclusion | Users can optionally provide family members with controlled access. |
+| Family Inclusion | Optional family participation with controlled access. |
 | Meaningful Progress | Relationships progress through eight structured stages. |
 | Transparency | Users receive understandable reasons behind recommendations. |
 
 ---
 
-## Key Features
+## 🚀 Platform Features
 
-### 1. Intelligent Discovery
+<details>
+<summary><b>01. Intelligent Discovery</b></summary>
 
-Discover individuals based on reciprocal compatibility rather than superficial profile similarity.
+Discover individuals through a multi-factor recommendation system considering:
 
-The recommendation system considers:
-
+- Reciprocal preferences.
 - Shared values and interests.
-- Mutual preferences.
-- Lifestyle compatibility.
+- Lifestyle and relationship intentions.
 - Location and language.
-- Relationship intentions.
 - Previous engagement patterns.
-- Diversity and recommendation fairness.
+- Recommendation diversity and fairness.
 
-Users receive understandable recommendation explanations rather than hidden compatibility scores.
+Recommendations include understandable explanations rather than exposing numerical compatibility scores.
 
-### 2. Mutual Connection System
+</details>
+
+<details>
+<summary><b>02. Mutual Connection System</b></summary>
 
 Sambandh Setu follows a consent-based connection process.
 
-- Users can express interest in another profile.
-- Connections become active only after mutual acceptance.
-- Users can manage incoming and outgoing requests.
-- Users can block or report inappropriate accounts.
+- Express interest in other members.
+- Accept or decline incoming requests.
+- Establish connections only through mutual agreement.
+- Manage incoming and outgoing requests.
+- Manage active connections.
+- Block and report inappropriate accounts.
 
-### 3. Eight-Stage Relationship Journey
+</details>
 
-A structured framework for progressing through meaningful relationship discussions.
+<details>
+<summary><b>03. Eight-Stage Setu Journey</b></summary>
 
-### 4. Private Reflection
+A structured relationship journey that encourages meaningful conversations and progressive understanding.
+
+The eight stages provide a framework for understanding, reflection, discussion, family participation and independent decision-making.
+
+</details>
+
+<details>
+<summary><b>04. Private Reflection</b></summary>
 
 A dedicated reflection experience with ten structured questions.
 
@@ -104,55 +144,71 @@ A dedicated reflection experience with ten structured questions.
 - Share individual answers selectively.
 - Maintain control over personal information.
 
-### 5. AI-Powered Setu Guide
+</details>
 
-An optional AI-assisted conversational guide designed to support users throughout their relationship journey.
+<details>
+<summary><b>05. AI-Powered Setu Guide</b></summary>
+
+An AI-assisted conversational guide designed to support users throughout their relationship journey.
 
 The guide can help users:
 
 - Explore relationship-related questions.
 - Understand different perspectives.
-- Prepare for meaningful conversations.
+- Prepare meaningful conversations.
 - Reflect on expectations and values.
 - Navigate discussions with greater clarity.
 
-**Important:** Setu Guide is an informational and reflective assistant. It does not determine compatibility, make relationship decisions, or replace personal judgment.
+The guide provides suggestions and information, never decisions.
 
-The platform includes a built-in knowledge-base responder when the external Python guide service is not configured.
+A built-in knowledge-base responder is available when the optional external Python service is not configured.
 
-### 6. Family Access
+</details>
+
+<details>
+<summary><b>06. Optional Family Access</b></summary>
 
 Family involvement is optional and controlled by the individual.
 
-- Invite family members through shareable links.
-- Manage family access.
-- Maintain boundaries around private information.
-- Control what information is shared.
+- Family invitations through shareable links.
+- Controlled access.
+- User-managed participation.
+- Privacy boundaries around personal information.
 
-### 7. Real-Time Communication
+</details>
+
+<details>
+<summary><b>07. Real-Time Communication</b></summary>
 
 The platform supports:
 
 - Conversations between connected members.
 - Unread message updates.
 - Notifications.
-- Connection requests.
-- Live feature updates.
+- Connection request updates.
+- Live feature changes.
 - Server-Sent Events for supported web clients.
 - Polling-based updates for mobile clients.
 
-### 8. Verification and Safety
+</details>
 
-Safety features include:
+<details>
+<summary><b>08. Verification and Safety</b></summary>
+
+Safety and moderation capabilities include:
 
 - Profile verification workflows.
 - Document verification.
-- Reporting and blocking.
-- Moderation tools.
+- Member reporting.
+- Blocking mechanisms.
+- Moderation workflows.
 - Account suspension.
-- Security and audit logging.
+- Administrative audit logs.
 
-### 9. Cross-Platform Experience
+</details>
+
+<details>
+<summary><b>09. Cross-Platform Experience</b></summary>
 
 One application codebase supports:
 
@@ -165,26 +221,51 @@ The interface adapts to the device:
 | Platform | Experience |
 |---|---|
 | Mobile | Floating five-tab navigation bar and mobile-first layouts. |
-| Desktop | Top navigation, left sidebar, right information rails, and two-pane settings. |
+| Desktop | Top navigation, left sidebar, right information rails and two-pane Settings. |
+
+</details>
 
 ---
 
-## The Eight-Stage Setu Journey
+## 🧭 The Eight-Stage Setu Journey
 
-The central feature of Sambandh Setu is its structured eight-stage relationship journey.
+**A meaningful relationship deserves more than a matching algorithm.**
 
-Each stage encourages individuals to understand themselves and each other before moving forward.
+Sambandh Setu introduces an eight-stage framework that encourages two individuals to understand each other before making important decisions.
+
+```mermaid
+flowchart TD
+    A["01 · CONNECT<br/>Mutual interest and consent"]
+    B["02 · UNDERSTAND<br/>Explore values and expectations"]
+    C["03 · REFLECT<br/>Independent self-reflection"]
+    D["04 · DISCUSS<br/>Meaningful conversations"]
+    E["05 · AGREE<br/>Explore shared understanding"]
+    F["06 · FAMILY<br/>Optional family participation"]
+    G["07 · REFLECT AGAIN<br/>Reconsider and understand"]
+    H["08 · DECISION<br/>Independent personal decision"]
+
+    A --> B --> C --> D --> E --> F --> G --> H
+
+    style A fill:#e8f0ff,stroke:#2c67c5,color:#173d78
+    style B fill:#e8f0ff,stroke:#2c67c5,color:#173d78
+    style C fill:#e8f0ff,stroke:#2c67c5,color:#173d78
+    style D fill:#e8f0ff,stroke:#2c67c5,color:#173d78
+    style E fill:#e8f0ff,stroke:#2c67c5,color:#173d78
+    style F fill:#e8f0ff,stroke:#2c67c5,color:#173d78
+    style G fill:#e8f0ff,stroke:#2c67c5,color:#173d78
+    style H fill:#d8e9ff,stroke:#2c67c5,color:#173d78
+```
 
 | Stage | Name | Purpose |
-|---|---|---|
-| 01 | Connect | Establish a mutually accepted connection. |
-| 02 | Understand | Explore personalities, values, expectations, and perspectives. |
-| 03 | Reflect | Independently evaluate thoughts, feelings, and expectations. |
-| 04 | Discuss | Have meaningful conversations about important aspects of life. |
-| 05 | Agree | Identify shared understanding and discuss differences. |
-| 06 | Family | Optionally involve families in the relationship journey. |
-| 07 | Reflect Again | Reconsider expectations and understanding after discussions. |
-| 08 | Decision | Make an independent, informed personal decision. |
+|:---:|---|---|
+| 01 | **Connect** | Establish a mutually accepted connection. |
+| 02 | **Understand** | Explore personalities, values, expectations and perspectives. |
+| 03 | **Reflect** | Independently evaluate thoughts, feelings and expectations. |
+| 04 | **Discuss** | Have meaningful conversations about important aspects of life. |
+| 05 | **Agree** | Identify shared understanding and discuss differences. |
+| 06 | **Family** | Optionally involve families in the relationship journey. |
+| 07 | **Reflect Again** | Reconsider expectations and understanding after discussions. |
+| 08 | **Decision** | Make an independent, informed personal decision. |
 
 **The journey is a framework, not an automated decision pipeline.**
 
@@ -192,7 +273,7 @@ Individuals retain control over their progress and final decisions.
 
 ---
 
-## Recommendation System
+## 🧠 Intelligent Recommendation Engine
 
 Sambandh Setu uses a multi-factor recommendation approach to identify potentially meaningful connections.
 
@@ -208,14 +289,15 @@ Sambandh Setu uses a multi-factor recommendation approach to identify potentiall
 8. **Engagement Signals:** Previous interactions and preferences.
 9. **Personalization:** Patterns observed among users with similar preferences.
 
-### Recommendation Fairness
+### Fairness and Explainability
 
-The system also incorporates mechanisms intended to:
+The recommendation system incorporates mechanisms intended to:
 
 - Introduce diversity into recommendations.
 - Give new members a fair opportunity to be discovered.
 - Reduce excessive concentration of attention on highly engaged profiles.
 - Maintain balanced recommendation exposure.
+- Explain recommendations through understandable reasons.
 
 ### Explainable Recommendations
 
@@ -231,23 +313,59 @@ Recommendation weights can be adjusted through the administration console.
 
 ---
 
-## Technology Stack
+## 🏗️ System Architecture
 
-| Layer | Technologies |
+The application follows a modular architecture separating the client applications, backend services, database and optional AI service.
+
+```mermaid
+flowchart TB
+    USER["Members"]
+
+    subgraph FRONTEND["Cross-Platform Frontend"]
+        WEB["Web Application"]
+        MOBILE["Android / iOS"]
+    end
+
+    subgraph BACKEND["Backend Infrastructure"]
+        API["Node.js + Express API"]
+        AUTH["Authentication & Authorization"]
+        REC["Recommendation Engine"]
+        REAL["Realtime Services"]
+        ADMIN["Admin & Moderation"]
+    end
+
+    DB[("PostgreSQL / SQLite")]
+    AI["Optional Python FastAPI<br/>Setu Guide"]
+
+    USER --> WEB
+    USER --> MOBILE
+
+    WEB --> API
+    MOBILE --> API
+
+    API --> AUTH
+    API --> REC
+    API --> REAL
+    API --> ADMIN
+
+    API <--> DB
+    API <--> AI
+```
+
+### Architecture Components
+
+| Component | Responsibility |
 |---|---|
-| Frontend | React Native, Expo, TypeScript |
-| Web Support | React Native Web |
-| Backend | Node.js, Express.js |
-| Database | PostgreSQL, SQLite |
-| AI Service | Python, FastAPI |
-| API Integration | REST APIs |
-| Real-Time Updates | Server-Sent Events, Polling |
-| Authentication | JWT, OTP HMAC |
-| Testing | Node.js Test Runner |
-| Deployment | Vercel |
-| Version Control | Git, GitHub |
+| Frontend | User interfaces and cross-platform experience. |
+| Express API | Business logic and application services. |
+| Authentication | JWT authentication and role-based authorization. |
+| Database | Persistent application storage. |
+| Recommendation Engine | Multi-factor discovery and ranking. |
+| Realtime Services | Notifications and live updates. |
+| Setu Guide | Optional AI-assisted conversational service. |
+| Admin Console | Platform administration and moderation. |
 
-### Technology Details
+### Service Architecture
 
 **Frontend**
 - Expo-based cross-platform application.
@@ -269,54 +387,25 @@ Recommendation weights can be adjusted through the administration console.
 
 ---
 
-## System Architecture
+## 🛠️ Technology Stack
 
-The platform follows a modular architecture separating the frontend, backend API, database, and optional AI service.
-
-```mermaid
-flowchart TB
-    U[Users]
-    subgraph Clients
-        W[Web Application]
-        M[Android / iOS Application]
-    end
-
-    subgraph Backend
-        API[Express REST API]
-        AUTH[Authentication & Authorization]
-        REC[Recommendation Engine]
-        RT[Realtime Services]
-        ADMIN[Administration & Moderation]
-    end
-
-    DB[(PostgreSQL / SQLite)]
-    AI[Optional Python FastAPI Setu Guide]
-
-    U --> W
-    U --> M
-    W --> API
-    M --> API
-
-    API --> AUTH
-    API --> REC
-    API --> RT
-    API --> ADMIN
-    API --> DB
-    API --> AI
-```
-
-### Architecture Overview
-
-- **Frontend:** Handles user interaction and platform interfaces.
-- **Backend API:** Manages business logic, authentication, authorization, and platform operations.
-- **Database:** Stores application data.
-- **Recommendation Engine:** Ranks potential connections.
-- **Realtime Services:** Deliver notifications and application updates.
-- **AI Service:** Provides optional conversational guidance.
+| Layer | Technologies |
+|---|---|
+| Frontend | React Native, Expo, TypeScript |
+| Web | React Native Web |
+| Backend | Node.js, Express.js |
+| Database | PostgreSQL, SQLite |
+| AI Service | Python, FastAPI |
+| API Integration | REST APIs |
+| Real-Time Communication | Server-Sent Events, Polling |
+| Authentication | JWT, OTP HMAC |
+| Testing | Node.js Test Runner |
+| Deployment | Vercel |
+| Version Control | Git, GitHub |
 
 ---
 
-## Repository Structure
+## 📁 Project Structure
 
 ```text
 Sambandh-Setu/
@@ -366,7 +455,7 @@ Sambandh-Setu/
 
 ---
 
-## Getting Started
+## ⚙️ Getting Started
 
 ### Prerequisites
 
@@ -455,19 +544,19 @@ EXPO_PUBLIC_API_URL=http://localhost:5000/api
 
 ### 6. Start the Application
 
-For Web:
+**Web**
 
 ```bash
 npm run web
 ```
 
-For Android:
+**Android**
 
 ```bash
 npm run android
 ```
 
-For iOS:
+**iOS**
 
 ```bash
 npm run ios
@@ -477,7 +566,7 @@ The iOS command requires a supported Apple development environment.
 
 ---
 
-## Environment Configuration
+## 🔐 Environment Configuration
 
 ### Backend Environment Variables
 
@@ -486,8 +575,8 @@ The iOS command requires a supported Apple development environment.
 | `DATABASE_URL` | Production | PostgreSQL connection URL. |
 | `JWT_SECRET` | Yes | Secret used for JWT authentication. |
 | `OTP_HMAC_SECRET` | Yes | Secret used for OTP-related cryptographic operations. |
-| `APP_URL` | Production | Public application URL. |
-| `EMAIL_PROVIDER` | Optional | Email provider, currently Brevo. |
+| `APP_URL` | Production | Public application URL, used in family invitation links. |
+| `EMAIL_PROVIDER` | Optional | Email provider (`brevo`). |
 | `EMAIL_API_KEY` | Optional | Email provider API key. |
 | `EMAIL_FROM` | Optional | Sender email address. |
 | `GUIDE_SERVICE_URL` | Optional | Python Setu Guide service URL. |
@@ -502,11 +591,26 @@ EXPO_PUBLIC_API_URL=http://localhost:5000/api
 
 For production, replace the local URL with the deployed API URL.
 
-**Important:** Never commit `.env` files, database credentials, API keys, or production secrets to GitHub.
+### Email Configuration
+
+The optional email integration uses Brevo.
+
+When configured, it enables:
+
+- Email verification.
+- Sign-in by code.
+- Password reset.
+- Email address changes.
+
+Without an email provider, password-based sign-up remains available, while email-dependent features indicate that they are unavailable.
+
+### Important Security Note
+
+Never commit `.env` files, database credentials, API keys, or production secrets to GitHub.
 
 ---
 
-## Running Tests
+## 🧪 Testing
 
 ### Backend Tests
 
@@ -516,7 +620,9 @@ cd backend/backend
 npm test
 ```
 
-The project includes automated Node.js tests covering:
+The documented test baseline includes **39 automated tests** using the Node.js test runner and in-memory SQLite.
+
+Coverage includes:
 
 - Authentication and security.
 - Role-based access control.
@@ -524,8 +630,6 @@ The project includes automated Node.js tests covering:
 - Realtime functionality.
 - Recommendations.
 - Application workflows.
-
-The documented baseline includes 39 tests using in-memory SQLite.
 
 ### Frontend Type Checking
 
@@ -539,25 +643,41 @@ Run these checks before submitting changes or deploying updates.
 
 ---
 
-## Deployment
+## ☁️ Deployment — Vercel
 
 Sambandh Setu supports deployment through Vercel.
 
-The Vercel configuration is designed to deploy:
+The Vercel project is configured to serve:
 
 - The Expo web application as static frontend files.
 - The Express API through a serverless function.
 - Both services under a shared domain.
+
+### Deployment Architecture
+
+```text
+                   Vercel
+                     |
+          +----------+----------+
+          |                     |
+     Frontend                API
+    Static Build          Serverless
+          |                     |
+          +----------+----------+
+                     |
+              PostgreSQL
+                 Neon
+```
 
 ### Deployment Steps
 
 1. Push the repository to GitHub.
 2. Create a Vercel project.
 3. Connect the GitHub repository.
-4. Configure the required environment variables.
+4. Configure production environment variables.
 5. Provision a PostgreSQL database.
 6. Deploy the application.
-7. Verify frontend access and API health.
+7. Verify frontend access and the `/api/health` endpoint.
 
 ### Database Setup
 
@@ -569,7 +689,7 @@ The application schema is created on the first API request.
 
 ### Automatic Deployment
 
-Pushes to the `main` branch can trigger automatic deployment when the repository is connected to Vercel.
+Pushes to the `main` branch can trigger automatic deployment when the repository is connected to the Vercel project through Project Settings → Git.
 
 Alternatively, the GitHub Actions workflow can deploy using these repository secrets:
 
@@ -579,50 +699,20 @@ VERCEL_ORG_ID
 VERCEL_PROJECT_ID
 ```
 
+Configure these as GitHub repository secrets.
+
 ---
 
-## Team Administration Console
+## 🛡️ Administration and Moderation
 
-The administration console is accessible through:
 
-```text
-/admin
-```
+Security restrictions prevent:
 
-Staff can also access it through Settings → Team.
+- Granting permissions that an administrator does not hold.
+- Changing one's own role.
+- Removing or suspending the last super administrator.
 
-The console provides centralized platform management with role-based permissions.
-
-### 1. Role-Based Access Control
-
-Built-in roles:
-
-- Member
-- Support
-- Verifier
-- Moderator
-- Analyst
-- Admin
-- Super Admin
-
-Custom roles are also supported.
-
-The system includes 12 permission categories:
-
-1. Overview
-2. Analytics
-3. Verifications
-4. Reports
-5. Support Requests
-6. Member Search
-7. Suspensions
-8. Role Assignment
-9. Live Features
-10. Recommendations
-11. Roles
-12. Audit Log
-
-Security restrictions prevent unauthorized privilege escalation, self-role changes, and removal or suspension of the last super administrator.
+Suspending a member signs them out everywhere.
 
 ### 2. Live Feature Management
 
@@ -638,13 +728,29 @@ Administrators can control:
 - Photo uploads.
 - Live updates.
 
-Features can be enabled, disabled, gradually rolled out, or restricted by role.
+Features can be:
+
+- Enabled or disabled.
+- Gradually rolled out to a percentage of members.
+- Restricted to specific roles.
+
+Gradual rollouts preserve the same selected members as the rollout percentage increases.
 
 Maintenance mode can make the application read-only for members.
 
+The announcement banner can display messages to everyone.
+
+Changes reach open applications within seconds, and the API enforces them immediately.
+
+Switching a feature off does not delete existing data.
+
 ### 3. Real-Time Platform Management
 
-The platform supports Server-Sent Events for signed-in web clients.
+The platform uses Server-Sent Events for signed-in web clients through:
+
+```text
+/api/realtime/stream
+```
 
 The realtime stream handles:
 
@@ -654,7 +760,13 @@ The realtime stream handles:
 - Feature changes.
 - Announcement banners.
 
-Mobile clients and clients without live updates enabled use polling at 15-second intervals.
+Mobile clients, or clients without live updates enabled, use polling through:
+
+```text
+/api/realtime/poll
+```
+
+The polling interval is 15 seconds.
 
 ### 4. Recommendation Analytics
 
@@ -668,28 +780,13 @@ Administrators can monitor:
 
 Recommendation weights can be adjusted through the console.
 
-### 5. Moderation and Support
-
-The administration console includes:
-
-- Document verification queues.
-- Approval and rejection workflows.
-- Member reports.
-- Screenshot-based report review.
-- Member suspension.
-- Support request management.
-- In-app support replies.
-- Member search.
-- Platform analytics.
-- Audit logs.
-
-**Privacy boundary:** The administration console does not expose private conversations or personal Reflect answers.
+.
 
 ---
 
-## Privacy and Security
+## 🔒 Privacy and Security
 
-Privacy and trust are foundational to Sambandh Setu.
+Trust is not just a feature of Sambandh Setu. It is a core engineering principle.
 
 Security-related implementation includes:
 
@@ -708,15 +805,15 @@ Security-related implementation includes:
 
 For a detailed explanation of security improvements and previously identified vulnerabilities, refer to:
 
-[`docs/SECURITY.md`](docs/SECURITY.md)
+📄 **[Security Documentation](docs/SECURITY.md)**
 
 The documentation covers issues including:
 
 - OTP endpoint account-takeover risks.
 - Publicly accessible seeded account credentials.
 - Profile data exposure.
-- Missing block, report, and delete protections.
-- One-sided relationship journey progress.
+- Missing block, report and delete protections.
+- One-sided journey progress.
 - Additional authorization and privacy improvements.
 
 ### Important Privacy Principles
@@ -729,7 +826,7 @@ The documentation covers issues including:
 
 ---
 
-## Design System
+## 🎨 Design System
 
 Sambandh Setu follows the shared Figma export based on **Design System v2.0**.
 
@@ -748,11 +845,7 @@ Sambandh Setu follows the shared Figma export based on **Design System v2.0**.
 
 The five main navigation destinations are:
 
-1. Home
-2. Connections
-3. Setu Guide
-4. Chat
-5. Profile
+`Home` · `Connections` · `Setu Guide` · `Chat` · `Profile`
 
 ### Implemented Screen Groups
 
@@ -771,11 +864,26 @@ The five main navigation destinations are:
 - Family Access.
 - Report and Safety.
 - Verification.
+- Setu Guide Settings.
 - AI and Privacy.
 - Notifications.
+- Chat Settings.
 - Discovery Settings.
 - Help and Support.
 - About.
+
+### Mobile and Desktop Experience
+
+**Mobile**
+- Floating five-tab navigation.
+- Mobile-first application layouts.
+- Shared cross-platform functionality.
+
+**Desktop**
+- Top navigation.
+- Left navigation sidebar.
+- Right information rails.
+- Two-pane Settings experience.
 
 ### Design Considerations
 
@@ -783,11 +891,12 @@ The five main navigation destinations are:
 - Initials are displayed when profile photographs are unavailable.
 - Lifestyle tiles use icons instead of stock photographs.
 - Mobile-number sign-in and SMS invitations are not enabled without an SMS provider.
+- Mobile numbers are saved as unverified.
 - Family invitations can be shared using links.
 
 ---
 
-## Project Principles
+## 🎯 Project Principles
 
 Sambandh Setu is built around a few non-negotiable principles:
 
@@ -800,7 +909,7 @@ Sambandh Setu is built around a few non-negotiable principles:
 
 ---
 
-## Future Scope
+## 🌱 Future Scope
 
 Potential areas for further development include:
 
@@ -814,34 +923,39 @@ Potential areas for further development include:
 
 ---
 
-## Contributing
+## 🤝 Contributing
 
-Contributions that improve the platform's reliability, security, accessibility, user experience, and maintainability are welcome.
+Contributions that improve the platform's reliability, security, accessibility, user experience and maintainability are welcome.
 
-Suggested workflow:
+### Contribution Workflow
 
 1. Fork the repository.
 2. Create a feature branch.
-3. Implement and test your changes.
-4. Commit your changes with meaningful messages.
-5. Open a Pull Request with a clear description.
+3. Implement your changes.
+4. Run the relevant tests.
+5. Commit your changes with meaningful messages.
+6. Open a Pull Request with a clear description.
 
-Please avoid committing secrets, private user data, or production credentials.
+Please avoid committing secrets, private user data or production credentials.
 
 ---
 
-## License
+## 📄 License
 
 Refer to the repository's license file for applicable usage and distribution terms.
 
 ---
 
-## Sambandh Setu
+<div align="center">
 
-**Find with purpose. Connect with trust.**
+## 🌉 Sambandh Setu
 
-Building meaningful connections through shared values, mutual understanding, personal reflection, and informed human decisions.
+### Find with purpose. Connect with trust.
 
-**Technology connects people. Trust brings them closer.**
- 
- 
+Building meaningful connections through shared values, mutual understanding, personal reflection and informed human decisions.
+
+*Technology connects people. Trust brings them closer.*
+
+**Built with purpose. Designed around people.**
+
+</div>
