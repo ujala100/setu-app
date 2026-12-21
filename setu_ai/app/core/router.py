@@ -84,6 +84,16 @@ def route_intent(user_message, quick_action=None):
         "get to know",
         "mujhe samjhao",
         "ardham kaaledu",
+	        "good match",
+        "right match",
+        "compatible",
+        "compatibility",
+        "how do i know",
+        "how to know",
+        "red flag",
+        "what is setu",
+        "how does this work",
+        "how does setu",
     ]
 
     if any(keyword in message for keyword in understand_keywords):
